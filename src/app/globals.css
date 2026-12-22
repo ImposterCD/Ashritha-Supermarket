@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core blueprint palette tokens */
+  --color-leaf: #14583f;
+  --color-cream: #fffaef;
+  --color-mango: #ffbf38;
+  --color-tomato: #b63824;
+  --color-ink: #192e25;
+
+  /* RGB channels for Tailwind opacity utilities */
+  --rgb-leaf: 20 88 63;
+  --rgb-leaf-dark: 14 63 45;
+  --rgb-leaf-hover: 16 74 52;
+  --rgb-leaf-tint: 233 242 237;
+
+  --rgb-cream: 255 250 239;
+  --rgb-cream-soft: 249 243 228;
+  --rgb-cream-deep: 241 232 211;
+  --rgb-pure: 255 255 255;
+
+  --rgb-mango: 255 191 56;
+  --rgb-mango-soft: 255 241 204;
+  --rgb-mango-deep: 229 162 20;
+
+  --rgb-tomato: 182 56 36;
+  --rgb-tomato-soft: 250 232 228;
+
+  --rgb-ink: 25 46 37;
+  --rgb-ink-muted: 66 90 79;
+
+  --rgb-line: 226 218 200;
+  --rgb-line-strong: 199 189 167;
+
+  /* Typography tokens (local @fontsource fonts with system fallbacks) */
+  --font-nunito: "Nunito";
+  --font-dm-sans: "DM Sans";
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--rgb-cream));
+    color: rgb(var(--rgb-ink));
+    font-size: 16px;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: rgb(var(--rgb-cream));
+    color: rgb(var(--rgb-ink));
+    font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-nunito), ui-rounded, system-ui, -apple-system, sans-serif;
+    color: rgb(var(--rgb-leaf));
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid rgb(var(--rgb-leaf));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  min-height: 44px;
+  background-color: rgb(var(--rgb-leaf));
+  color: rgb(var(--rgb-cream));
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-leaf px-6 py-3 font-heading text-[0.97rem] font-bold text-cream transition-colors duration-200 hover:bg-leaf-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-leaf/30 bg-cream-pure px-6 py-3 font-heading text-[0.97rem] font-bold text-leaf transition-colors duration-200 hover:border-leaf hover:bg-leaf-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+  }
+
+  .btn-mango {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-mango px-6 py-3 font-heading text-[0.97rem] font-bold text-ink transition-colors duration-200 hover:bg-mango-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mango focus-visible:ring-offset-2 focus-visible:ring-offset-leaf;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-heading text-[0.8rem] font-extrabold uppercase tracking-[0.14em] text-leaf;
+  }
+
+  .surface-card {
+    @apply rounded-card border border-line bg-cream-pure shadow-card;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

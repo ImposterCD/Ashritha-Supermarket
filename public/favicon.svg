@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ashritha Supermarket">
+  <rect width="64" height="64" rx="16" fill="#14583F" />
+  <path d="M32 14C20.5 18 15 29.5 19.5 42.5C22.5 46.8 27 49.5 32 50C37 49.5 41.5 46.8 44.5 42.5C49 29.5 43.5 18 32 14Z" fill="#FFFAEF" />
+  <path d="M32 18C32 30 32 42 32 49" stroke="#14583F" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M32 29C37 26.5 40.5 23.5 42 20" stroke="#14583F" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M32 37C27 34.5 23.5 31.5 22 28" stroke="#14583F" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="46" cy="18" r="5.5" fill="#FFBF38" />
+</svg>
