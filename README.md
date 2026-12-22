@@ -1,4 +1,5 @@
 # Ashritha Supermarket — Brand Website
+Live Website : https://ashritha-supermarket-cd.vercel.app/
 
 A fresh, modern, responsive **brand-elevating corporate website** for **Ashritha Supermarket** (part of Ashritha Group), built with Next.js App Router, strict TypeScript, and Tailwind CSS.
 
